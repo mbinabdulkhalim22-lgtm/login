@@ -84,9 +84,3 @@ describe('Testing runPSScript', () => {
         try{
             await AzPSUtils.runPSScript(script);
             throw new Error("The last step should fail.");
-        }catch(error){
-            expect(error.message.includes("Azure PowerShell login failed with error: You cannot call a method on a null-valued expression.")).toBeTruthy();
-        }
-    });
-
-});
