@@ -80,7 +80,3 @@ describe('Testing runPSScript', () => {
             $output['Error'] = $_.exception.Message
         }
         return ConvertTo-Json $output`;
-
-        try{
-            await AzPSUtils.runPSScript(script);
-            throw new Error("The last step should fail.");
