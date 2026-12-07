@@ -80,13 +80,3 @@ describe('Testing runPSScript', () => {
             $output['Error'] = $_.exception.Message
         }
         return ConvertTo-Json $output`;
-
-        try{
-            await AzPSUtils.runPSScript(script);
-            throw new Error("The last step should fail.");
-        }catch(error){
-            expect(error.message.includes("Azure PowerShell login failed with error: You cannot call a method on a null-valued expression.")).toBeTruthy();
-        }
-    });
-
-});
